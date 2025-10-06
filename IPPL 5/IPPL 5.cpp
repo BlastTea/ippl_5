@@ -1,20 +1,63 @@
-// IPPL 5.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <string>
 
-int main()
-{
-    std::cout << "Hello World!\n";
+using namespace std;
+// Fungsi validasi umur
+bool isValidAge(int age) {
+	return (age >= 18 && age <= 60);
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+// Fungsi validasi panjang password
+bool isValidPassword(const string& password) {
+	size_t length = password.length();
+	return (length >= 6 && length <= 12);
+}
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+int main() {
+	//std::cout << "1. Validasi Umur 18-60\n";
+
+	//// Daftar test case untuk Boundary Value Testing
+	//int testCases[] = { 17, 18, 19, 59, 60, 61 };
+	//int n = sizeof(testCases) / sizeof(testCases[0]);
+	//cout << "Boundary Value Testing (Validasi Umur 18 - 60)" << endl;
+	//cout << "-------------------------------------------------" << endl;
+	//for (int i = 0; i < n; i++) {
+	//	int age = testCases[i];
+	//	cout << "Test Case " << i + 1 << " | Umur = " << age << " --> ";
+	//	if (isValidAge(age)) {
+	//		cout << "VALID" << endl;
+	//	}
+	//	else {
+	//		cout << "INVALID" << endl;
+	//	}
+	//}
+
+	std::cout << "=======================\n";
+	std::cout << "2. Panjang Password\n";
+
+	// Daftar test case password dengan panjang bervariasi
+	string testCases[] = {
+		"abcde", // 5 karakter (invalid)
+		"abcdef", // 6 karakter (valid, batas minimum)
+		"abcdefg", // 7 karakter (valid)
+		"abcdefghijk", // 11 karakter (valid)
+		"abcdefghijkl", // 12 karakter (valid, batas maksimum)
+		"abcdefghijklm" };// 13 karakter (invalid)
+	int n = sizeof(testCases) / sizeof(testCases[0]);
+	cout << "Boundary Value Testing (Validasi Panjang Password 6 - 12 Karakter)" << endl;
+	cout << "----------------------------------------------" << endl;
+	for (int i = 0; i < n; i++) {
+		string pwd = testCases[i];
+		cout << "Test Case " << i + 1
+			<< " | Password = \"" << pwd
+			<< "\" (panjang = " << pwd.length() << ") --> ";
+		if (isValidPassword(pwd)) {
+			cout << "VALID" << endl;
+		}
+		else {
+			cout << "INVALID" << endl;
+		}
+	}
+
+	return 0;
+}
